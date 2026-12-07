@@ -22,7 +22,7 @@ when the loop finishes (`JECXZ`), i run one last check to make sure `EDX` also r
 
 ### five
 
-if any tampering is spotted, the code jumps to `_tamper_detected`. instead of exiting normally, it triggers a deliberate null pointer dereference to force an immediate segmentation fault (`SIGSEGV`) and derail the debugging session:
+if any tampering is spotted, the code jumps to `_tamper_detected`. instead of exiting normally, it reads from a null pointer on purpose to crash the program right away and stop the debugger
 
     xor eax, eax
     mov ebx, [eax]
